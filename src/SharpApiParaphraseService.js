@@ -1,4 +1,5 @@
-const { SharpApiCoreService, SharpApiJobTypeEnum } = require('@sharpapi/sharpapi-node-core');
+const { SharpApiCoreService } = require('@sharpapi/sharpapi-node-core');
+const { name, version } = require('../package.json');
 
 /**
  * Service for paraphrasing text using SharpAPI.com
@@ -10,7 +11,7 @@ class SharpApiParaphraseService extends SharpApiCoreService {
    * @param {string} [apiBaseUrl='https://sharpapi.com/api/v1'] - API base URL
    */
   constructor(apiKey, apiBaseUrl = 'https://sharpapi.com/api/v1') {
-    super(apiKey, apiBaseUrl, '@sharpapi/sharpapi-node-paraphrase/1.0.1');
+    super(apiKey, apiBaseUrl, `${name}/${version}`);
   }
 
   /**
@@ -30,7 +31,7 @@ class SharpApiParaphraseService extends SharpApiCoreService {
     if (voiceTone) data.voice_tone = voiceTone;
     if (context) data.context = context;
 
-    const response = await this.makeRequest('POST', SharpApiJobTypeEnum.CONTENT_PARAPHRASE.url, data);
+    const response = await this.makeRequest('POST', '/content/paraphrase', data);
     return this.parseStatusUrl(response);
   }
 }

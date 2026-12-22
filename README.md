@@ -5,7 +5,7 @@
 ## ✍️ Rewrite text while preserving meaning — powered by SharpAPI AI.
 
 [![npm version](https://img.shields.io/npm/v/@sharpapi/sharpapi-node-paraphrase.svg)](https://www.npmjs.com/package/@sharpapi/sharpapi-node-paraphrase)
-[![License](https://img.shields.io/npm/l/@sharpapi/sharpapi-node-paraphrase.svg)](https://github.com/sharpapi/sharpapi-node-client/blob/master/LICENSE.md)
+[![License](https://img.shields.io/npm/l/@sharpapi/sharpapi-node-paraphrase.svg)](LICENSE.md)
 
 **SharpAPI Text Paraphraser** rewrites your content while maintaining the original meaning. Perfect for content creation, avoiding plagiarism, and generating alternative versions of text with customizable voice tones.
 
@@ -20,8 +20,9 @@
 5. [Examples](#examples)
 6. [Use Cases](#use-cases)
 7. [API Endpoint](#api-endpoint)
-8. [Related Packages](#related-packages)
-9. [License](#license)
+8. [Error Handling](#error-handling)
+9. [Related Packages](#related-packages)
+10. [License](#license)
 
 ---
 
@@ -81,10 +82,11 @@ processText();
 
 The service provides methods for processing content asynchronously. All methods return a status URL for polling results.
 
-**Parameters:**
-- `content` (string, required): The content to process
+**`paraphrase(text, language = null, maxLength = null, voiceTone = null, context = null)`**
+- `text` (string, required): The content to process
 - `language` (string, optional): Output language
-- `voice_tone` (string, optional): Desired tone (e.g., professional, casual)
+- `maxLength` (number, optional): Maximum length in characters
+- `voiceTone` (string, optional): Desired tone (e.g., professional, casual)
 - `context` (string, optional): Additional context for better results
 
 For complete API specifications, see the [Postman Documentation](https://documenter.getpostman.com/view/31106842/2sBXVeGsRS).
@@ -105,8 +107,7 @@ const { SharpApiParaphraseService } = require('@sharpapi/sharpapi-node-paraphras
 const service = new SharpApiParaphraseService(process.env.SHARP_API_KEY);
 
 // Customize polling behavior if needed
-service.setApiJobStatusPollingInterval(10);  // Poll every 10 seconds
-service.setApiJobStatusPollingWait(180);     // Wait up to 3 minutes
+service.apiJobStatusPollingWait = 180; // Wait up to 3 minutes (seconds)
 
 // Use the service
 // ... (implementation depends on specific service)
@@ -137,6 +138,12 @@ For detailed API specifications, refer to:
 
 ---
 
+## Error Handling
+
+API errors throw `SharpApiError` (from `@sharpapi/sharpapi-node-core`) with `statusCode` and `message`; a 402 (quota too low) also has `estimatedWords` and `remainingWords`. `fetchResults()` resolves for failed jobs too, so check `job.getStatus()`; it throws a 408 when polling times out.
+
+---
+
 ## Related Packages
 
 - [@sharpapi/sharpapi-node-translate](https://www.npmjs.com/package/@sharpapi/sharpapi-node-translate)
@@ -154,7 +161,7 @@ This project is licensed under the MIT License. See the [LICENSE.md](LICENSE.md)
 ## Support
 
 - **Documentation**: [SharpAPI.com Documentation](https://sharpapi.com/documentation)
-- **Issues**: [GitHub Issues](https://github.com/sharpapi/sharpapi-node-client/issues)
+- **Issues**: [GitHub Issues](https://github.com/sharpapi/sharpapi-node-paraphrase/issues)
 - **Email**: contact@sharpapi.com
 
 ---
